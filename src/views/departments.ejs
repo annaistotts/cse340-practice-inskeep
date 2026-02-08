@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<main>
+    <h1><%= title %></h1>
+    <p>Browse courses organized by academic department</p>
+    
+    <% Object.keys(departments).sort().forEach(deptName => { %>
+        <div class="demo-section">
+            <h2><%= deptName %></h2>
+            <div class="course-grid">
+                <% departments[deptName].forEach(course => { %>
+                    <div class="course-card">
+                        <h3>
+                            <a href="/catalog/<%= course.id %>"><%= course.id %> - <%= course.title %></a>
+                        </h3>
+                        <p><%= course.description %></p>
+                        <p class="course-meta">
+                            <strong>Credits:</strong> <%= course.credits %> | 
+                            <strong>Sections:</strong> <%= course.sections.length %> available
+                        </p>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    <% }); %>
+    
+    <p><a href="/catalog">&larr; View all courses</a></p>
+</main>
+<%- include('partials/footer') %>
