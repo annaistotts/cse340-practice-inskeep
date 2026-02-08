@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<main>
+    <nav class="breadcrumb">
+        <a href="/faculty">← Back to Faculty Directory</a>
+    </nav>
+
+    <section class="content-section">
+        <div class="faculty-header">
+            <h1><%= faculty.name %></h1>
+            <p class="faculty-title-large"><%= faculty.title %></p>
+        </div>
+
+        <div class="sections">
+            <div class="section-list">
+                <div class="section-card">
+                    <h2>Contact Information</h2>
+                    <div class="section-info">
+                        <p><strong>Office:</strong> <%= faculty.office %></p>
+                        <p><strong>Phone:</strong> <a href="tel:<%= faculty.phone %>"><%= faculty.phone %></a></p>
+                        <p><strong>Email:</strong> <a href="mailto:<%= faculty.email %>"><%= faculty.email %></a></p>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2>Department</h2>
+                    <div class="section-info">
+                        <p><%= faculty.department %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('../partials/footer') %>

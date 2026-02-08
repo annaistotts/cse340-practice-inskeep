@@ -204,6 +204,152 @@ img {
     }
 }
 
+/* Faculty Directory Styles */
+.faculty-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.faculty-card {
+    padding: 24px;
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.021em;
+
+        a {
+            color: var(--apple-gray-dark);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--apple-blue);
+            }
+        }
+    }
+
+    .faculty-title {
+        font-size: 15px;
+        color: var(--apple-blue);
+        margin: 4px 0;
+        font-weight: 500;
+    }
+
+    .faculty-department {
+        font-size: 14px;
+        color: var(--apple-gray);
+        margin: 4px 0 16px 0;
+    }
+
+    .faculty-contact {
+        border-top: 1px solid var(--apple-gray-light);
+        padding-top: 12px;
+        margin-top: 12px;
+
+        p {
+            margin: 6px 0;
+            font-size: 13px;
+            color: var(--apple-gray);
+
+            strong {
+                font-weight: 600;
+                color: var(--apple-gray-dark);
+            }
+
+            a {
+                color: var(--apple-blue);
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+.faculty-header {
+    margin-bottom: 32px;
+
+    h1 {
+        margin-bottom: 8px;
+    }
+
+    .faculty-title-large {
+        font-size: 21px;
+        color: var(--apple-blue);
+        font-weight: 500;
+        margin: 0;
+    }
+}
+
+.controls {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    label {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--apple-gray-dark);
+    }
+
+    select {
+        padding: 8px 32px 8px 12px;
+        border: 1px solid #d2d2d7;
+        border-radius: 8px;
+        background-color: white;
+        font-size: 14px;
+        color: var(--apple-gray-dark);
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%231d1d1f' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+
+        &:hover {
+            border-color: var(--apple-blue);
+        }
+
+        &:focus {
+            outline: none;
+            border-color: var(--apple-blue);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+        }
+    }
+}
+
+.breadcrumb {
+    margin-bottom: 20px;
+
+    a {
+        color: var(--apple-blue);
+        text-decoration: none;
+        font-size: 15px;
+        display: inline-flex;
+        align-items: center;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: var(--apple-blue-hover);
+        }
+    }
+}
+
 footer {
     background-color: var(--apple-gray-light);
     padding: 32px 22px;
