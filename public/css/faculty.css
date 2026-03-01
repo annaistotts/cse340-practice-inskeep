@@ -1,0 +1,34 @@
+.faculty-card {
+    position: relative;
+}
+
+.faculty-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 7px;
+    border-radius: 14px;
+    background: url('https://placehold.co/480') center / cover no-repeat;
+}
+
+.faculty-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.faculty-photo-detail {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .faculty-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-detail-photo-wrap {
+        max-width: 420px;
+    }
+}

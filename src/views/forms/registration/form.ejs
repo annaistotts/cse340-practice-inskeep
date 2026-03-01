@@ -1,0 +1,40 @@
+<%- include('../../partials/header') %>
+<main>
+    <h1><%= title %></h1>
+    <p>
+        Register for a new account by providing your information below. All fields are required and passwords must meet security requirements.
+    </p>
+
+    <form method="POST" action="/register" class="registration-form">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="First and Last Name" minlength="2" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="emailConfirm">Confirm Email</label>
+            <input type="email" id="emailConfirm" name="emailConfirm" placeholder="Re-enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a secure password" minlength="8" pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).*" required>
+            <div class="help-text">Must be at least 8 characters with a number and special character</div>
+        </div>
+
+        <div class="form-group">
+            <label for="passwordConfirm">Confirm Password</label>
+            <input type="password" id="passwordConfirm" name="passwordConfirm" placeholder="Re-enter your password" minlength="8" pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).*" required>
+        </div>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p><a href="/register/list">View registered users</a></p>
+</main>
+<%- include('../../partials/footer') %>

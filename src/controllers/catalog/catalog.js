@@ -8,7 +8,7 @@ const catalogPage = async (req, res) => {
     
      console.log(courses); 
 
-    res.render('catalog', {
+    res.render('catalog/list', {
         title: 'Course Catalog',
         courses: courses
     });
@@ -67,7 +67,7 @@ const courseDetailPage = async (req, res, next) => {
     console.log('Sections:', sections);
     console.log('Query params:', req.query);
     
-    res.render('course-detail', {
+    res.render('catalog/detail', {
         title: `${course.courseCode} - ${course.name}`,
         course: course,
         sections: sections,
