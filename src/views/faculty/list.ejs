@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<main>
+    <h1>Faculty Directory</h1>
+    <p>Browse our faculty members.</p>
+    
+    <div class="sections">
+        <div class="sections-header">
+            <h2>Faculty Members</h2>
+            <div class="sort-options">
+                <span>Sort by: </span>
+                <a href="/faculty" class="<%= currentSort === 'name' ? 'active' : '' %>">Name</a>
+                <a href="/faculty?sort=department" class="<%= currentSort === 'department' ? 'active' : '' %>">Department</a>
+                <a href="/faculty?sort=title" class="<%= currentSort === 'title' ? 'active' : '' %>">Title</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="faculty-list">
+        <% faculty.forEach(member => { %>
+            <div class="faculty-card">
+                <img
+                    class="faculty-photo"
+                    src="/images/faculty/<%= member.slug %>.jpg"
+                    alt="Profile photo of <%= member.name %>"
+                    loading="lazy"
+                >
+                <h3><a href="/faculty/<%= member.slug %>"><%= member.name %></a></h3>
+                <p class="faculty-title"><%= member.title %></p>
+                <p class="faculty-department"><%= member.department %></p>
+                <div class="faculty-contact">
+                    <p><strong>Office:</strong> <%= member.office %></p>
+                    <p><strong>Email:</strong> <a href="mailto:<%= member.email %>"><%= member.email %></a></p>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+</main>
+<%- include('../partials/footer') %>
